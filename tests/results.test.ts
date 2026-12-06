@@ -51,6 +51,16 @@ export function fixture(): ResultsFeed {
 }
 
 describe("public results contract", () => {
+  test("rehearsals require an explicit label and cannot expose competition dates", () => {
+    const feed = fixture();
+    feed.mode = "rehearsal";
+    expect(() => parseResults(feed)).toThrow();
+    const round = feed.rounds[0];
+    if (!round) throw new Error("Missing fixture");
+    round.forecastDate = "2026-09-23";
+    expect(parseResults(feed).mode).toBe("rehearsal");
+    expect(() => parseResults({ ...feed, mode: "unknown" })).toThrow();
+  });
   test("accepts an empty release and zero outcomes, distinguishing unavailable data", () => {
     expect(parseResults(fixture()).rounds[0]?.airports[0]?.cancellations).toBe(
       0,

@@ -67,13 +67,11 @@ try {
     const contents = await readFile(
       resolve(directory, "files", entry.filename),
     );
-    await page
-      .locator("#csv")
-      .setInputFiles({
-        name: entry.filename,
-        mimeType: entry.filename.endsWith(".csv") ? "text/csv" : "text/plain",
-        buffer: contents,
-      });
+    await page.locator("#csv").setInputFiles({
+      name: entry.filename,
+      mimeType: entry.filename.endsWith(".csv") ? "text/csv" : "text/plain",
+      buffer: contents,
+    });
     await page.getByText(/Check the preview before sending/).waitFor();
     const received = page.waitForResponse((response) =>
       response.url().endsWith("/api/submit"),

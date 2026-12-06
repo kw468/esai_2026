@@ -59,7 +59,7 @@ to public assets. The Worker and actual round settings were not changed.
 
 ## ORD rehearsal — live uploads and retrieval
 
-The expanded suite passes 53 tests / 181 assertions. The actual Chrome form
+The expanded suite passes 54 tests / 184 assertions. The actual Chrome form
 accepted 32 uploads for all 31 IDs, using CSV, TSV and TXT in 11 layouts. This
 includes reordered and differently named headers, a BOM/CRLF file, additional
 metadata, headerless records, semicolon separation and plain text. Ambiguous ORD
@@ -80,3 +80,9 @@ The actual competition configuration was restored in draft with all rounds
 closed. Real participant codes were reused privately and were not changed or
 printed. Rehearsal submissions have a separate competition ID and cannot enter
 the real game's selection. See REHEARSAL.md for operation and reset.
+
+Live dashboard Chrome checks verified all 31 rows against calculated ranks and
+scores, including ties, historical ORD truth, map controls and mobile overflow.
+The reset was then published and checked live: no standings or released outcomes,
+real competition still closed. All 64 Dropbox files remained. The saved rehearsal
+feed can be republished for inspection without opening any submission round.
