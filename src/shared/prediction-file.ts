@@ -38,6 +38,7 @@ export function inspectPredictionFile(
         : "Choose a CSV, TSV or TXT file.",
     );
   if (!text.trim()) return fail("The file is empty.");
+  // biome-ignore lint/suspicious/noControlCharactersInRegex: Reject binary/control bytes; allow ordinary tab and newline text.
   if (/[\x00-\x08\x0B\x0C\x0E-\x1F]/.test(text))
     return fail("Use a readable UTF-8 text file, not a binary document.");
   if (strictCsv) return { ...inspectCsv(text), kind: "table", text };

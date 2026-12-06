@@ -33,6 +33,16 @@ The collector must read the actual synced Dropbox files while the local closed
 rehearsal configuration remains active. It verifies hashes and chooses the latest
 accepted file per ID before the fixed cutoff. It does not use generated input
 files as a substitute for retrieval. Download any online-only placeholders first.
+On macOS, this helper requests coordinated reads through the system; it downloads
+matching files without opening document windows or broadening Dropbox API access:
+
+```sh
+swift scripts/download-submissions.swift /PRIVATE/DROPBOX_SUBMISSIONS COMPETITION_ID__R01__
+```
+
+Use the exact rehearsal competition ID from its manifest. This reads only that
+competition/round prefix, prints counts rather than contents, and leaves files
+unchanged. Collection still checks their SHA-256 hashes afterward.
 
 For one ORD count, RMSE equals the absolute error. Scores are calculated from the
 retrieved files, then checked independently against the generated manifest.

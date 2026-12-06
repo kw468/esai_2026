@@ -31,9 +31,10 @@ or student files are test fixtures.
 ## Acceptance still required before class
 
 Distribute the individual codes, make the submissions folder available offline,
-and verify the announced round is open before student use. No scoring method or
-scoreboard is supplied by this uploader: targets remain the
-instructor's round-by-round choice. Four-digit codes are not institutional login.
+and verify the announced round is open before student use. The dashboard displays
+separately calculated scores: targets remain the instructor's round-by-round
+choice. Four-digit codes are not institutional login.
+
 ## Results page checks — 6 December 2026
 
 The full suite now has 49 passing tests (129 assertions), including the original
@@ -55,3 +56,27 @@ uploader browser tests passed again after adding the results link.
 Public `results.json` remains empty. Private previews were injected into localhost
 browser requests; no unreleased airport outcomes or participant scores were written
 to public assets. The Worker and actual round settings were not changed.
+
+## ORD rehearsal — live uploads and retrieval
+
+The expanded suite passes 53 tests / 181 assertions. The actual Chrome form
+accepted 32 uploads for all 31 IDs, using CSV, TSV and TXT in 11 layouts. This
+includes reordered and differently named headers, a BOM/CRLF file, additional
+metadata, headerless records, semicolon separation and plain text. Ambiguous ORD
+answers are rejected by the scorer for review; transport acceptance is separate.
+
+Every upload returned a confirmed Dropbox receipt. The 64 source/receipt files
+were downloaded from the actual synced App Folder using macOS file coordination,
+then the collector verified hashes and selected 31 latest files at a fixed cutoff.
+ID 1's later TXT revision replaced its earlier CSV. No participant was missing.
+
+The scorer read the collected files, computed each error, then independently
+checked results against the generation manifest. Actual ORD cancelled departures
+on historical September 23 were 2. One-forecast RMSE is absolute error. ID 18's
+test prediction of 2 ranked first with zero error. Only IDs, scores and historical
+airport outcomes were staged in the conspicuously labeled rehearsal feed.
+
+The actual competition configuration was restored in draft with all rounds
+closed. Real participant codes were reused privately and were not changed or
+printed. Rehearsal submissions have a separate competition ID and cannot enter
+the real game's selection. See REHEARSAL.md for operation and reset.
