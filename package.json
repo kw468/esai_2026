@@ -1,0 +1,24 @@
+{
+  "name": "esai-submission-portal",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "bun scripts/dev.ts",
+    "build": "bun scripts/build.ts",
+    "test": "bun test tests",
+    "check": "tsc --noEmit",
+    "lint": "biome check .",
+    "format": "biome format --write .",
+    "worker:check": "wrangler deploy --dry-run --outdir dist/worker",
+    "worker:deploy": "wrangler deploy",
+    "qa": "bun scripts/browser-qa.ts"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.10",
+    "@types/bun": "latest",
+    "playwright": "^1.65.2",
+    "typescript": "^7.0.2",
+    "wrangler": "^4.171.0"
+  }
+}

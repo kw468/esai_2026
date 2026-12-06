@@ -1,0 +1,5 @@
+airport,predicted_delayed_flights,predicted_cancellations
+ATL,42.5,2
+BOS,15,1
+JFK,32,3
+LAX,27.2,0

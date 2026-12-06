@@ -1,0 +1,63 @@
+@media (max-width: 800px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+  .wrap {
+    padding: 0 20px;
+  }
+  .intro {
+    padding-top: 28px;
+  }
+  .field-grid {
+    gap: 16px;
+  }
+  .form-panel,
+  .requirements {
+    padding: 22px;
+  }
+  .masthead .wrap {
+    font-size: 0.85rem;
+  }
+  .masthead .brand {
+    white-space: nowrap;
+  }
+  h1 {
+    font-size: 2rem;
+  }
+  .columns {
+    margin-top: 16px;
+  }
+  .requirements h2 {
+    margin-bottom: 16px;
+  }
+}
+@media (max-width: 480px) {
+  .field-grid {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .wrap {
+    padding: 0 14px;
+  }
+  .masthead .wrap {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 2px;
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+  .form-panel,
+  .requirements {
+    padding: 20px;
+  }
+  .receipt dl {
+    grid-template-columns: 1fr;
+    gap: 5px;
+  }
+  .receipt dd {
+    margin-bottom: 10px;
+  }
+  .actions button {
+    width: 100%;
+  }
+}

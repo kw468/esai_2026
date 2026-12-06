@@ -1,0 +1,113 @@
+# ESAI uploader
+
+Student form: ID number 1–31, name, personal four-digit code, round number and CSV.
+The instructor decides what to predict and closes each round during class.
+The latest accepted submission for an ID and round is used for scoring.
+
+## Architecture
+
+GitHub Pages hosts the form. A Cloudflare Worker validates identity/code, round
+status and CSV structure, then writes the original CSV and a receipt JSON to a
+private Dropbox App Folder. There are no file-list or download endpoints.
+Students need no Dropbox or GitHub account.
+
+The repository contains source code only. Participant codes, names, submissions,
+Dropbox credentials and scoring data stay outside it. Never publish the course
+root or `Submission_Admin`. Four-digit codes are classroom identifiers with rate
+limits; they are not institutional login or strong identity verification.
+
+## Flexible prediction format
+
+Production uses `fileMode: "open"`: a readable UTF-8 CSV with a header and at least
+one data row, at most 5,000 rows, 100 columns and 1 MiB. No airport list, target
+names, nonnegativity rule or grading rubric is imposed. A single total and a table
+of airport predictions both work. The preview is text-only and never executes
+spreadsheet formulas. Scoring is separate and follows the round's instructions.
+
+The optional `predictions` mode retains stricter column/unit/number checks for
+future activities. It is not used for this open-ended competition.
+
+## Local demonstration
+
+Requires Bun (developed with 1.3.9). Browser QA uses installed Google Chrome.
+
+```sh
+bun install --frozen-lockfile
+bun run dev
+```
+
+Open the displayed address. Demo ID 1 has code `1234`; ID 2 has code `5678`.
+Round 1 is open; others are closed. These public demo codes never authenticate
+the production service. Use `examples/demo-predictions.csv` or your own CSV.
+Uploads stay in ignored `.local/submissions`; no Dropbox calls are made.
+
+```sh
+bun run check
+bun test tests
+bun run lint
+bun run qa
+bun run worker:check
+```
+
+Run browser QA with the local server running. The Worker check is a bundle dry
+run. For full setup, see [DEPLOYMENT.md](docs/DEPLOYMENT.md).
+
+## Storage and receipts
+
+Each attempt has a unique generated basename containing competition, round,
+participant ID, server receipt time and UUID. Two files are saved:
+
+- `.csv`: original UTF-8 bytes, unchanged, including BOM if present.
+- `.receipt.json`: submission ID, participant ID, name, round/date, original
+  filename, saved filename, row count, timestamps and SHA-256 hashes.
+
+For compatibility the JSON field `teamId` now means participant ID. It is not a
+claim that 31 separate groups exist. `sourceSha256` and `storedSha256` match
+because the CSV is unchanged. A receipt is returned only after both writes are
+confirmed. A CSV without its receipt file is an incomplete attempt and is not
+selected automatically. Preserve it for investigation.
+
+All attempts remain. No overwrite or automatic deletion. If a connection fails
+after Dropbox saves a file, check the folder before resubmitting. Receipts are
+records, not signed proofs. The server never returns private tokens.
+
+## In-class round control
+
+There are no preset deadlines. When the instructor says to open or close a round:
+
+```sh
+bun scripts/round.ts open 1
+bun run worker:deploy
+bun scripts/round.ts close 1
+bun run worker:deploy
+```
+
+The first command saves a UTC timestamp and configuration locally; the deployment
+applies it. Do not announce a round is open/closed until deployment succeeds.
+A close timestamp is also the fixed scoring cutoff, so an upload reaching an old
+Worker during deployment cannot alter the chosen set. Do not reopen a round
+casually: that changes eligibility and needs an explicit instructor decision.
+
+With the private Dropbox folder downloaded locally:
+
+```sh
+bun scripts/collect-latest.ts /PRIVATE/SUBMISSIONS 1 /NEW/ROUND1_SNAPSHOT
+```
+
+The collector verifies file hashes and selects the newest committed live receipt
+per ID received before `closesAt`. It writes the selected CSVs and a selection
+manifest, reporting missing IDs. It does not grade or silently replace a missing
+latest file with an older attempt. Run it only after closing, allowing pending
+writes and Dropbox sync to finish; confirm missing IDs before scoring. Original
+files are never changed. The output directory must be new.
+
+## Important files
+
+- `config/competition.json`: participant IDs, seven dates and manual round states.
+- `public/`, `src/client/`: the student page, without credentials.
+- `src/worker/`: authentication, round/file checks and private Dropbox writes.
+- `scripts/create-codes.ts`: creates a private roster outside the repository;
+  refuses to overwrite existing codes.
+- `scripts/connect-dropbox.ts`: local-only OAuth helper; no app secret in chat.
+- `.github/workflows/pages.yml`: manual Pages build/deployment, `dist/site` only.
+- `docs/VALIDATION.md`: test coverage and remaining live checks.

@@ -1,0 +1,6 @@
+# Copy to .dev.vars ONLY for local Wrangler testing against a dedicated test folder.
+# The normal bun run dev demo never uses these credentials.
+PARTICIPANT_CODES=SET_FROM_PRIVATE_PARTICIPANT_CODE_FILE
+DROPBOX_APP_KEY=SET_LOCALLY
+DROPBOX_APP_SECRET=SET_LOCALLY
+DROPBOX_REFRESH_TOKEN=SET_LOCALLY

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>ESAI uploader</title>
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./responsive.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header class="masthead"><div class="wrap"><span>MGT 634 · Empirical Strategy with AI</span><span class="brand">ESAI uploader</span></div></header>
+  <main class="wrap">
+    <div id="demo-banner" class="notice" hidden>Local demonstration. ID 1: <code>1234</code>. ID 2: <code>5678</code>. Files stay on this computer.</div>
+    <div class="intro"><p id="competition-title" class="eyebrow">Airport prediction competition</p><h1>Submit predictions</h1></div>
+    <div id="connection" class="notice" role="status">Connecting to the submission service…</div>
+    <div class="layout">
+      <section class="form-panel" aria-labelledby="submission-heading">
+        <h2 id="submission-heading">Your submission</h2>
+        <form id="submission-form">
+          <fieldset id="form-fields" disabled>
+            <legend class="sr-only">Participant, round and file</legend>
+            <div class="field-grid">
+              <div class="field"><label for="team">Your ID number</label><input id="team" type="number" min="1" max="31" step="1" required inputmode="numeric" placeholder="1–31"></div>
+              <div class="field"><label for="submitter">Your name</label><input id="submitter" name="submitter" autocomplete="name" maxlength="80" required></div>
+            </div>
+            <div class="field-grid">
+              <div class="field"><label for="round">Round number</label><input id="round" type="number" min="1" max="7" step="1" required inputmode="numeric" placeholder="1–7"></div>
+              <div class="field"><label for="access-code">Your four-digit code</label><input id="access-code" type="password" autocomplete="off" inputmode="numeric" pattern="[0-9]{4}" minlength="4" maxlength="4" required aria-describedby="code-help"><p id="code-help" class="field-note">Use the private code for your ID number.</p></div>
+            </div>
+            <div class="field file-field"><label for="csv">Prediction file</label><p id="file-help" class="field-note">Upload your predictions as a CSV, following this round's instructions.</p><input id="csv" type="file" accept=".csv,text/csv" required aria-describedby="file-help"></div>
+            <div id="file-status" class="file-status" aria-live="polite">Enter the round number and choose your CSV.</div>
+            <div id="errors" class="errors" role="alert" hidden></div>
+            <div id="preview" class="preview" hidden></div>
+            <div class="actions"><button id="submit" type="submit" disabled>Submit predictions</button><span id="submit-hint" class="field-note">Check the file before submitting.</span></div>
+          </fieldset>
+        </form>
+        <section id="receipt" class="receipt" tabindex="-1" aria-labelledby="receipt-title" hidden>
+          <div class="receipt-heading"><span class="checkmark" aria-hidden="true">✓</span><h2 id="receipt-title">Submission received</h2></div>
+          <dl id="receipt-details"></dl>
+          <div class="actions"><button id="download-receipt" type="button" class="secondary">Download receipt</button><button id="another" type="button" class="text-button">Prepare another submission</button></div>
+        </section>
+      </section>
+      <aside class="requirements" aria-labelledby="requirements-title">
+        <h2 id="requirements-title">Submitting your work</h2>
+        <div id="round-details"><p>Enter the round number announced in class.</p></div>
+        <button id="template" type="button" class="secondary full-width" disabled hidden>Download CSV template</button>
+        <p class="aside-note">Use the prediction format requested in class. This page checks that the CSV can be read; it does not grade your answer.</p>
+      </aside>
+    </div>
+    <footer><p>Keep your receipt. You may submit again while the round is open. Your latest accepted submission before the round closes is used for scoring.</p></footer>
+  </main>
+  <noscript>This uploader requires JavaScript. Ask your instructor for the Dropbox fallback link.</noscript>
+</body>
+</html>
