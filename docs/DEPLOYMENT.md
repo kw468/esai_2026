@@ -56,6 +56,18 @@ Store `PARTICIPANT_CODES`, `DROPBOX_APP_KEY` and `DROPBOX_REFRESH_TOKEN` as Work
 secrets using interactive secret entry or stdin from the private files. Never
 include their values in CLI arguments, public variables, source or logs.
 
+After authorizing Dropbox and deploying the closed Worker, the supplied helpers
+perform those operations without printing credential values:
+
+```sh
+bun scripts/create-dropbox-folder.ts
+bun scripts/install-secrets.ts
+```
+
+The first creates `/submissions` within the authorized App Folder; the second
+passes the private values to Wrangler through stdin. Neither publishes the private
+roster. Run only for the account and Worker you intend to configure.
+
 The Worker limits requests per IP and code attempts per participant ID. The shared
 classroom IP allowance is generous; each ID has five attempts per minute per
 Cloudflare location. Limits are approximate, not a global strict lockout. These

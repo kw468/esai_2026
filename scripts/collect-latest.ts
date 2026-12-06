@@ -17,10 +17,17 @@ if (!round?.closesAt)
   throw new Error("Close the round first so collection uses a fixed cutoff.");
 const receipts: Receipt[] = [];
 for (const filename of await readdir(input)) {
-  if (!filename.endsWith(".receipt.json")) continue;
-  receipts.push(
-    JSON.parse(await readFile(resolve(input, filename), "utf8")) as Receipt,
-  );
+  if (
+    !filename.startsWith(`${config.id}__${round.id}__`) ||
+    !filename.endsWith(".receipt.json")
+  )
+    continue;
+  const text = await readFile(resolve(input, filename), "utf8");
+  if (!text.trim())
+    throw new Error(
+      "A receipt is empty or online-only. Make the Dropbox folder available offline, wait for sync, then collect again.",
+    );
+  receipts.push(JSON.parse(text) as Receipt);
 }
 const selected = latestBefore(receipts, config.id, round.id, round.closesAt);
 // Do not silently fall back to an older submission when a selected file is missing.

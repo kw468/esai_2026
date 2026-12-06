@@ -6,7 +6,7 @@ import config from "../config/competition.json";
 const directory = resolve(import.meta.dir, "../../Submission_Admin");
 await mkdir(directory, { recursive: true, mode: 0o700 });
 const codes: Record<string, string> = {};
-const used = new Set<string>();
+const used = new Set<string>(["1234", "5678", "9999"]);
 for (const id of config.teams) {
   let code: string;
   do {
