@@ -1,5 +1,5 @@
 /** Small RFC-4180-style parser. Strict quotes; CRLF, BOM and quoted newlines supported. */
-export function parseCsv(source: string): string[][] {
+export function parseCsv(source: string, maxRows = 5001): string[][] {
   const text = source.replace(/^\uFEFF/, "");
   const rows: string[][] = [];
   let row: string[] = [];
@@ -15,7 +15,7 @@ export function parseCsv(source: string): string[][] {
     finishField();
     if (row.some((value) => value.trim() !== "")) rows.push(row);
     row = [];
-    if (rows.length > 5001) throw new Error("The CSV has too many rows.");
+    if (rows.length > maxRows) throw new Error("The CSV has too many rows.");
   };
   for (let i = 0; i < text.length; i++) {
     const char = text[i];

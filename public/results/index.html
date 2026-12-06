@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="ESAI airport prediction competition: standings and released airport outcomes.">
+  <title>ESAI · Competition results</title>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="./results.css">
+  <script type="module" src="./results.js"></script>
+</head>
+<body>
+  <header class="masthead"><div class="wrap"><span>MGT 634 · Empirical Strategy with AI</span><a href="../">Submit predictions</a></div></header>
+  <main class="wrap results-main">
+    <div class="page-heading"><div><p class="eyebrow">Airport prediction competition</p><h1>Results</h1></div><div class="update-control"><p id="updated-at">No results released</p><button id="refresh" class="secondary" type="button">Refresh results</button></div></div>
+    <div id="load-error" class="notice" role="alert" hidden></div>
+    <section class="standings-panel" aria-labelledby="standings-heading">
+      <div class="section-heading"><h2 id="standings-heading">Overall standings</h2><span class="direction">Lower error ranks first</span></div>
+      <p id="overall-description" class="section-note">Round scores and cumulative standings will be published after grading.</p>
+      <div id="standings-empty" class="empty-state"><span class="empty-line" aria-hidden="true"></span><p>Standings will appear after the first round.</p></div>
+      <!-- biome-ignore lint/a11y/noNoninteractiveTabindex: The scrollable standings must be reachable by keyboard. -->
+      <section id="standings-scroll" class="standings-scroll" tabindex="0" aria-label="All participant standings" hidden>
+        <table class="standings-table"><caption class="sr-only">Cumulative standings, sorted by error. Participants are shown by ID only.</caption><thead><tr><th scope="col">Rank</th><th scope="col">ID</th><th scope="col" id="overall-label" class="numeric">Cumulative error</th><th scope="col" class="numeric">Rounds scored</th><th scope="col" id="selected-score-label" class="numeric">Round error</th></tr></thead><tbody id="standings-body"></tbody></table>
+      </section>
+    </section>
+    <section class="outcomes-section" aria-labelledby="outcomes-heading">
+      <div class="section-heading round-heading"><div><p class="eyebrow">Observed outcomes</p><h2 id="outcomes-heading">At the airports</h2></div><div class="round-control"><label for="round-select">Released round</label><select id="round-select" disabled><option>No rounds released</option></select></div></div>
+      <div id="round-description" class="round-description" hidden><strong id="round-task"></strong><p id="round-metric"></p></div>
+      <div class="map-panel">
+        <div class="map-toolbar"><fieldset class="metric-controls"><legend class="sr-only">Airport map measure</legend><button type="button" data-metric="cancellations" aria-pressed="true">Cancellations</button><button type="button" data-metric="departureDelay" aria-pressed="false">Departure delay</button><button type="button" data-metric="arrivalDelay" aria-pressed="false">Arrival delay</button></fieldset><p id="map-date">Awaiting round results</p></div>
+        <div class="map-grid"><div class="map-figure"><div id="airport-map"></div><div class="map-legend"><span id="legend-title">Cancellations</span><svg id="legend" width="225" height="46" aria-label="Map marker sizes"></svg><span id="map-status">30 selected airports</span></div></div>
+          <aside class="airport-detail" aria-labelledby="airport-heading"><label for="airport-select">Airport</label><select id="airport-select" aria-label="Choose an airport"></select><h3 id="airport-heading">Atlanta</h3><p id="airport-date" class="detail-note">Select a released round to see outcomes.</p><dl id="airport-values"><div><dt>Cancelled departures</dt><dd id="airport-cancellations">—</dd></div><div><dt>Average departure delay</dt><dd id="airport-departure">—</dd></div><div><dt>Average arrival delay</dt><dd id="airport-arrival">—</dd></div></dl><p id="airport-coverage" class="detail-note"></p></aside>
+        </div>
+        <details class="map-definitions"><summary>How to read these outcomes</summary><p>Early and on-time flights count as zero delay. Cancelled flights are counted separately and excluded from delay averages. Missing delay observations are not treated as zero.</p><p>Cancellations and departure delay are assigned to the origin airport. Arrival delay is assigned to the destination airport; diverted flights are excluded from that average. Dates follow BTS FlightDate, the scheduled departure date at the origin.</p><p>The map shows 30 selected airports. A round’s prediction task may cover a different set of airports, airlines, or a national total.</p></details>
+      </div>
+      <details id="airport-table-details" class="airport-table-details"><summary>Airport outcomes as a table</summary><div class="table-scroll"><table class="outcomes-table"><caption class="sr-only">Airport outcomes for the selected round</caption><thead><tr><th scope="col">Airport</th><th scope="col" class="numeric">Cancellations</th><th scope="col" class="numeric">Departure delay (min)</th><th scope="col" class="numeric">Arrival delay (min)</th></tr></thead><tbody id="airport-table-body"></tbody></table></div></details>
+    </section>
+    <footer class="results-footer"><span>ESAI · Yale School of Management</span><span>Airport outcomes: BTS · Map: <a href="https://github.com/topojson/us-atlas">US Atlas / Census</a> · <a href="./map-licenses.txt">Map licenses</a></span></footer>
+  </main>
+  <noscript>Enable JavaScript to view standings and airport outcomes.</noscript>
+</body>
+</html>

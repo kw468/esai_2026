@@ -1,7 +1,15 @@
 {
   "$schema": "https://biomejs.dev/schemas/2.6.10/schema.json",
   "files": {
-    "includes": ["**", "!dist", "!.local", "!qa", "!.wrangler", "!bun.lock"]
+    "includes": [
+      "**",
+      "!dist",
+      "!.local",
+      "!qa",
+      "!.wrangler",
+      "!bun.lock",
+      "!public/results/map.json"
+    ]
   },
   "formatter": { "indentStyle": "space", "indentWidth": 2 },
   "linter": { "enabled": true, "rules": { "preset": "recommended" } },

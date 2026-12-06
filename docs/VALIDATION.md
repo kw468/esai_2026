@@ -34,3 +34,24 @@ Distribute the individual codes, make the submissions folder available offline,
 and verify the announced round is open before student use. No scoring method or
 scoreboard is supplied by this uploader: targets remain the
 instructor's round-by-round choice. Four-digit codes are not institutional login.
+## Results page checks — 6 December 2026
+
+The full suite now has 49 passing tests (129 assertions), including the original
+uploader tests. TypeScript checking and the production build pass. Biome reports
+no errors; its remaining dashboard warnings concern unrelated CSS selector
+specificities and test-only rendered-text reads.
+
+New checks cover approved public fields, duplicate/invalid IDs, score ordering and
+ties, incomplete participants, zero versus missing outcomes, round/date matching,
+and origin/destination aggregation with cancellation/diversion exclusions.
+
+Chrome browser QA passed for the empty public feed and private previews using real
+September 24/25 BTS summaries with synthetic ID scores. Verified changing rounds
+and metrics, latest-round refresh, preserving an older selected round, click and
+keyboard airport selection, mobile overflow, and retention of old results after an
+invalid feed. Desktop and mobile screenshots were visually reviewed. The original
+uploader browser tests passed again after adding the results link.
+
+Public `results.json` remains empty. Private previews were injected into localhost
+browser requests; no unreleased airport outcomes or participant scores were written
+to public assets. The Worker and actual round settings were not changed.

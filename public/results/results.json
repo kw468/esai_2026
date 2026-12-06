@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "updatedAt": null,
+  "overallLabel": "Cumulative error",
+  "overallDescription": "Round scores and cumulative standings will be published after grading. Lower error ranks first.",
+  "standings": [],
+  "rounds": []
+}

@@ -12,13 +12,20 @@
     "format": "biome format --write .",
     "worker:check": "wrangler deploy --dry-run --outdir dist/worker",
     "worker:deploy": "wrangler deploy",
-    "qa": "bun scripts/browser-qa.ts"
+    "qa": "bun scripts/browser-qa.ts",
+    "qa:results": "bun scripts/results-browser-qa.ts",
+    "results:update": "bun scripts/update-results.ts"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.10",
     "@types/bun": "latest",
+    "@types/d3-geo": "^3.1.1",
+    "@types/topojson-client": "^3.1.5",
+    "d3-geo": "^3.1.2",
     "playwright": "^1.65.2",
+    "topojson-client": "^3.1.0",
     "typescript": "^7.0.2",
+    "us-atlas": "^3.0.1",
     "wrangler": "^4.171.0"
   }
 }

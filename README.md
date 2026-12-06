@@ -111,3 +111,11 @@ files are never changed. The output directory must be new.
 - `scripts/connect-dropbox.ts`: local-only OAuth helper; no app secret in chat.
 - `.github/workflows/pages.yml`: manual Pages build/deployment, `dist/site` only.
 - `docs/VALIDATION.md`: test coverage and remaining live checks.
+
+## Results dashboard
+
+The ID-only results page is at **https://kw468.github.io/esai_2026/results/**.
+It shows externally calculated cumulative standings, per-round errors and a US
+airport map. Scoring remains separate: choose the outcome and error definition,
+calculate privately, then feed the approved results to the page. The initial feed
+contains no scores or flight outcomes. See [Results operation](docs/RESULTS.md).

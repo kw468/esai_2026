@@ -1,6 +1,7 @@
 import { copyFile, mkdir, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import production from "../config/competition.json";
+import { parseResults } from "../src/results/validation";
 import type { Competition } from "../src/shared/types";
 import { assertCompetition } from "../src/shared/validation";
 
@@ -18,6 +19,34 @@ export async function build(): Promise<void> {
     naming: "app.js",
   });
   if (!result.success) throw new Error(result.logs.map(String).join("\n"));
+  const resultsDirectory = resolve(directory, "results");
+  await mkdir(resultsDirectory, { recursive: true });
+  parseResults(
+    await Bun.file(
+      resolve(import.meta.dir, "../public/results/results.json"),
+    ).json(),
+  );
+  const dashboard = await Bun.build({
+    entrypoints: [resolve(import.meta.dir, "../src/results/main.ts")],
+    target: "browser",
+    minify: true,
+    outdir: resultsDirectory,
+    naming: "results.js",
+  });
+  if (!dashboard.success)
+    throw new Error(dashboard.logs.map(String).join("\n"));
+  for (const filename of [
+    "index.html",
+    "results.css",
+    "results.json",
+    "map.json",
+    "map-licenses.txt",
+  ]) {
+    await copyFile(
+      resolve(import.meta.dir, "../public/results", filename),
+      resolve(resultsDirectory, filename),
+    );
+  }
   for (const filename of ["index.html", "styles.css", "responsive.css"]) {
     await copyFile(
       resolve(import.meta.dir, "../public", filename),

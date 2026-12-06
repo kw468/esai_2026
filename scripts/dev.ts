@@ -33,6 +33,12 @@ const staticFiles: Record<string, string> = {
   "app.js": "text/javascript; charset=utf-8",
   "styles.css": "text/css; charset=utf-8",
   "responsive.css": "text/css; charset=utf-8",
+  "results/index.html": "text/html; charset=utf-8",
+  "results/results.css": "text/css; charset=utf-8",
+  "results/results.js": "text/javascript; charset=utf-8",
+  "results/results.json": "application/json",
+  "results/map.json": "application/json",
+  "results/map-licenses.txt": "text/plain; charset=utf-8",
 };
 Bun.serve({
   hostname: "127.0.0.1",
@@ -49,7 +55,14 @@ Bun.serve({
         { apiBaseUrl: origin },
         { headers: { "Cache-Control": "no-store" } },
       );
-    const name = url.pathname === "/" ? "index.html" : url.pathname.slice(1);
+    if (url.pathname === "/results")
+      return Response.redirect(`${origin}/results/`, 302);
+    const name =
+      url.pathname === "/"
+        ? "index.html"
+        : url.pathname === "/results/"
+          ? "results/index.html"
+          : url.pathname.slice(1);
     if (!(name in staticFiles))
       return new Response("Not found", { status: 404 });
     return new Response(
