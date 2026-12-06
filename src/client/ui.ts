@@ -211,3 +211,19 @@ export function showCsvPreview(contents: CsvContents): void {
   table.append(body);
   box.append(table);
 }
+
+export function showTextPreview(text: string): void {
+  const box = element("preview");
+  const pre = node("pre", text.slice(0, 4000));
+  pre.style.whiteSpace = "pre-wrap";
+  pre.style.overflowWrap = "anywhere";
+  pre.style.fontFamily = '"Courier New", monospace';
+  box.replaceChildren(
+    node(
+      "p",
+      text.length > 4000 ? "Preview: first 4,000 characters" : "File preview",
+    ),
+    pre,
+  );
+  box.hidden = false;
+}

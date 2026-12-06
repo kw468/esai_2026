@@ -69,6 +69,7 @@ function score(
 export function parseResults(input: unknown): ResultsFeed {
   const root = record(input, [
     "version",
+    "mode",
     "updatedAt",
     "overallLabel",
     "overallDescription",
@@ -76,6 +77,8 @@ export function parseResults(input: unknown): ResultsFeed {
     "rounds",
   ]);
   if (root.version !== 1) throw new Error("Unsupported results version.");
+  if (root.mode !== "competition" && root.mode !== "rehearsal")
+    throw new Error("Invalid results mode.");
   if (root.updatedAt !== null) timestamp(root.updatedAt);
   text(root.overallLabel, 70);
   text(root.overallDescription, 500);
@@ -94,8 +97,19 @@ export function parseResults(input: unknown): ResultsFeed {
     ]);
     if (typeof round.id !== "string" || !/^R0[1-7]$/.test(round.id))
       throw new Error("Unknown round ID.");
-    if (round.forecastDate !== `2026-09-${23 + Number(round.id.slice(1))}`)
+    if (
+      root.mode === "competition" &&
+      round.forecastDate !== `2026-09-${23 + Number(round.id.slice(1))}`
+    )
       throw new Error("Round and forecast date disagree.");
+    if (
+      root.mode === "rehearsal" &&
+      (typeof round.forecastDate !== "string" ||
+        !/^\d{4}-\d{2}-\d{2}$/.test(round.forecastDate) ||
+        round.forecastDate > "2026-09-23" ||
+        !Number.isFinite(Date.parse(round.forecastDate)))
+    )
+      throw new Error("Rehearsal outcomes must precede the competition week.");
     timestamp(round.releasedAt);
     if (
       !root.updatedAt ||

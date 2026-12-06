@@ -41,6 +41,7 @@ const firstScores = scores(1);
 const secondScores = scores(2);
 const feed: ResultsFeed = {
   version: 1,
+  mode: "competition",
   updatedAt: "2026-12-06T18:00:00Z",
   overallLabel: "Cumulative error",
   overallDescription:

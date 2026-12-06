@@ -73,6 +73,7 @@ function renderRound(): void {
 
 function render(): void {
   if (!feed) return;
+  element("rehearsal-notice").hidden = feed.mode !== "rehearsal";
   const select = element<HTMLSelectElement>("round-select");
   select.replaceChildren();
   const rounds = [...feed.rounds].sort((a, b) => b.id.localeCompare(a.id));

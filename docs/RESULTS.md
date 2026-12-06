@@ -47,6 +47,8 @@ information: review the actual diff before release.
 Top level:
 
 - `version`: 1.
+- `mode`: `competition` or `rehearsal`. Rehearsal shows a conspicuous test banner
+  and only allows historical dates before September 24; it cannot reveal a game day.
 - `updatedAt`: ISO timestamp, or null before the first release.
 - `overallLabel`, `overallDescription`: explain the supplied cumulative quantity.
 - `standings`: `{participantId, value, roundsScored, status}`. ID is a string 1–31.
@@ -58,7 +60,8 @@ Top level:
 
 Each round:
 
-- `id` R01–R07, `label`, `forecastDate` September 24–30, `releasedAt` ISO timestamp.
+- `id` R01–R07, `label`, `forecastDate` September 24–30 for competition
+  (September 23 or earlier for rehearsal), `releasedAt` ISO timestamp.
 - `task`, `metricLabel`, `metricDescription`, `unit`: human-readable scoring definition.
 - `scores`: `{participantId, value, status}`; status is `scored`, `missing`, or
   `pending`. Missing/pending values are null. The round score is supplied as one

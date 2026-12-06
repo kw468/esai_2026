@@ -52,6 +52,7 @@ function request(
     name?: string;
     team?: string;
     round?: string;
+    filename?: string;
   } = {},
 ): Request {
   const form = new FormData();
@@ -60,9 +61,13 @@ function request(
   form.set("roundId", options.round ?? "R01");
   form.set(
     "file",
-    new File([options.text ?? csv], "../../spoofed-team.csv", {
-      type: "text/csv",
-    }),
+    new File(
+      [options.text ?? csv],
+      options.filename ?? "../../spoofed-team.csv",
+      {
+        type: "text/csv",
+      },
+    ),
   );
   return new Request("https://worker.example/api/submit", {
     method: "POST",
@@ -133,6 +138,40 @@ describe("submission service", () => {
     const total = "total_delays\n450.5\n";
     expect((await app(request({ text: total }), env)).status).toBe(201);
     expect(saved[0]?.csv).toBe(total);
+  });
+  test("text and tabular layouts preserve original bytes and file extensions", async () => {
+    for (const [filename, text] of [
+      ["forecast.txt", "\uFEFFORD: 12\r\n"],
+      ["forecast.tsv", "airport\tforecast\nORD\t12\n"],
+      ["forecast.csv", "ORD,12\n"],
+    ]) {
+      const { app, saved } = setup();
+      const response = await app(request({ filename, text }), env);
+      expect(response.status).toBe(201);
+      const { receipt } = (await response.json()) as { receipt: Receipt };
+      expect(saved[0]?.csv).toBe(text);
+      expect(receipt.filename.endsWith(`.${filename?.split(".").at(-1)}`)).toBe(
+        true,
+      );
+      expect(receipt.storedSha256).toBe(await sha256(text ?? ""));
+      expect(receipt.metadataFilename.endsWith(".receipt.json")).toBe(true);
+    }
+    const { app } = setup();
+    expect(
+      (await app(request({ filename: "forecast.xlsx", text: "ORD,12" }), env))
+        .status,
+    ).toBe(400);
+    const strict = setup({
+      config: { ...demoConfig(now), fileMode: "predictions" },
+    });
+    expect(
+      (
+        await strict.app(
+          request({ filename: "forecast.txt", text: "ORD: 12" }),
+          env,
+        )
+      ).status,
+    ).toBe(422);
   });
   test("no success if raw file is saved but metadata commit fails", async () => {
     const { app, saved } = setup({ metadataFailure: true });

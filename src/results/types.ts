@@ -36,6 +36,7 @@ export interface ReleasedRound {
 /** Public display contract. No submission files, identities, PINs or hidden rounds. */
 export interface ResultsFeed {
   version: 1;
+  mode: "competition" | "rehearsal";
   updatedAt: string | null;
   overallLabel: string;
   overallDescription: string;

@@ -1,13 +1,13 @@
 # ESAI uploader
 
-Student form: ID number 1–31, name, personal four-digit code, round number and CSV.
+Student form: ID number 1–31, name, personal four-digit code, round number and prediction file.
 The instructor decides what to predict and closes each round during class.
 The latest accepted submission for an ID and round is used for scoring.
 
 ## Architecture
 
 GitHub Pages hosts the form. A Cloudflare Worker validates identity/code, round
-status and CSV structure, then writes the original CSV and a receipt JSON to a
+status and file structure, then writes the original file and a receipt JSON to a
 private Dropbox App Folder. There are no file-list or download endpoints.
 Students need no Dropbox or GitHub account.
 
@@ -18,8 +18,9 @@ limits; they are not institutional login or strong identity verification.
 
 ## Flexible prediction format
 
-Production uses `fileMode: "open"`: a readable UTF-8 CSV with a header and at least
-one data row, at most 5,000 rows, 100 columns and 1 MiB. No airport list, target
+Production uses `fileMode: "open"`: readable UTF-8 CSV, TSV or TXT, at most
+5,000 rows/lines, 100 table columns and 1 MiB. Headerless numeric tables and plain
+text are accepted. CSV can use comma, semicolon or tab separators. No airport list, target
 names, nonnegativity rule or grading rubric is imposed. A single total and a table
 of airport predictions both work. The preview is text-only and never executes
 spreadsheet formulas. Scoring is separate and follows the round's instructions.
@@ -57,14 +58,14 @@ run. For full setup, see [DEPLOYMENT.md](docs/DEPLOYMENT.md).
 Each attempt has a unique generated basename containing competition, round,
 participant ID, server receipt time and UUID. Two files are saved:
 
-- `.csv`: original UTF-8 bytes, unchanged, including BOM if present.
+- `.csv`, `.tsv` or `.txt`: original UTF-8 bytes and extension, unchanged, including BOM if present.
 - `.receipt.json`: submission ID, participant ID, name, round/date, original
   filename, saved filename, row count, timestamps and SHA-256 hashes.
 
 For compatibility the JSON field `teamId` now means participant ID. It is not a
 claim that 31 separate groups exist. `sourceSha256` and `storedSha256` match
-because the CSV is unchanged. A receipt is returned only after both writes are
-confirmed. A CSV without its receipt file is an incomplete attempt and is not
+because the file is unchanged. A receipt is returned only after both writes are
+confirmed. A file without its receipt is an incomplete attempt and is not
 selected automatically. Preserve it for investigation.
 
 All attempts remain. No overwrite or automatic deletion. If a connection fails
@@ -95,7 +96,7 @@ bun scripts/collect-latest.ts /PRIVATE/SUBMISSIONS 1 /NEW/ROUND1_SNAPSHOT
 ```
 
 The collector verifies file hashes and selects the newest committed live receipt
-per ID received before `closesAt`. It writes the selected CSVs and a selection
+per ID received before `closesAt`. It writes the selected files and a selection
 manifest, reporting missing IDs. It does not grade or silently replace a missing
 latest file with an older attempt. Run it only after closing, allowing pending
 writes and Dropbox sync to finish; confirm missing IDs before scoring. Original
@@ -119,3 +120,7 @@ It shows externally calculated cumulative standings, per-round errors and a US
 airport map. Scoring remains separate: choose the outcome and error definition,
 calculate privately, then feed the approved results to the page. The initial feed
 contains no scores or flight outcomes. See [Results operation](docs/RESULTS.md).
+
+For the isolated ORD rehearsal, format checks, scoring and reset procedure, see
+[Rehearsal operation](docs/REHEARSAL.md). Accepting a file does not establish that
+its answer is unambiguous: scoring must stop for review when it is not.

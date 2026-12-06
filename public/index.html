@@ -29,8 +29,8 @@
               <div class="field"><label for="round">Round number</label><input id="round" type="number" min="1" max="7" step="1" required inputmode="numeric" placeholder="1–7"></div>
               <div class="field"><label for="access-code">Your four-digit code</label><input id="access-code" type="password" autocomplete="off" inputmode="numeric" pattern="[0-9]{4}" minlength="4" maxlength="4" required aria-describedby="code-help"><p id="code-help" class="field-note">Use the private code for your ID number.</p></div>
             </div>
-            <div class="field file-field"><label for="csv">Prediction file</label><p id="file-help" class="field-note">Upload your predictions as a CSV, following this round's instructions.</p><input id="csv" type="file" accept=".csv,text/csv" required aria-describedby="file-help"></div>
-            <div id="file-status" class="file-status" aria-live="polite">Enter the round number and choose your CSV.</div>
+            <div class="field file-field"><label for="csv">Prediction file</label><p id="file-help" class="field-note">Upload a CSV, TSV or TXT file, following this round's instructions.</p><input id="csv" type="file" accept=".csv,.tsv,.txt,text/csv,text/tab-separated-values,text/plain" required aria-describedby="file-help"></div>
+            <div id="file-status" class="file-status" aria-live="polite">Enter the round number and choose your prediction file.</div>
             <div id="errors" class="errors" role="alert" hidden></div>
             <div id="preview" class="preview" hidden></div>
             <div class="actions"><button id="submit" type="submit" disabled>Submit predictions</button><span id="submit-hint" class="field-note">Check the file before submitting.</span></div>
@@ -46,7 +46,7 @@
         <h2 id="requirements-title">Submitting your work</h2>
         <div id="round-details"><p>Enter the round number announced in class.</p></div>
         <button id="template" type="button" class="secondary full-width" disabled hidden>Download CSV template</button>
-        <p class="aside-note">Use the prediction format requested in class. This page checks that the CSV can be read; it does not grade your answer.</p>
+        <p class="aside-note">Use the prediction format requested in class. This page checks that the file can be read; it does not grade your answer.</p>
       </aside>
     </div>
     <footer><p>Keep your receipt. You may submit again while the round is open. Your latest accepted submission before the round closes is used for scoring.</p></footer>

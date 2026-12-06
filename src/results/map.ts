@@ -20,6 +20,12 @@ export class AirportMap {
   private pins = new Map<string, SVGGElement>();
 
   constructor(private geometry: MapGeometry) {
+    const requested = new URLSearchParams(location.search).get("airport");
+    if (
+      requested &&
+      geometry.airports.some((airport) => airport.code === requested)
+    )
+      this.airport = requested;
     const chart = svg("svg", {
       viewBox: `0 0 ${geometry.width} ${geometry.height}`,
       role: "group",

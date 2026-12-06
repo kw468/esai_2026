@@ -1,4 +1,7 @@
-import { inspectCsv } from "../shared/open-csv";
+import {
+  inspectPredictionFile,
+  predictionExtension,
+} from "../shared/prediction-file";
 import type { Competition, Receipt } from "../shared/types";
 import { roundStatus, validateCsv } from "../shared/validation";
 import { sha256 } from "./hash";
@@ -12,7 +15,7 @@ async function boundedForm(
   if (
     !request.headers.get("content-type")?.startsWith("multipart/form-data;")
   ) {
-    throw new HttpError(415, "Upload a CSV using this page.");
+    throw new HttpError(415, "Upload a prediction file using this page.");
   }
   const length = Number(request.headers.get("content-length") ?? 0);
   if (length > maximum) throw new HttpError(413, "The upload is too large.");
@@ -47,7 +50,7 @@ async function boundedForm(
   } catch {
     throw new HttpError(
       400,
-      "The upload could not be read. Select the CSV again.",
+      "The upload could not be read. Select the file again.",
     );
   }
 }
@@ -92,13 +95,13 @@ export async function acceptSubmission(
     !file ||
     typeof file === "string" ||
     typeof file.name !== "string" ||
-    !file.name.toLowerCase().endsWith(".csv")
+    !predictionExtension(file.name)
   ) {
-    throw new HttpError(400, "Choose a CSV file.");
+    throw new HttpError(400, "Choose a CSV, TSV or TXT file.");
   }
   if (file.size > config.maxFileBytes)
-    throw new HttpError(413, "The CSV is too large.");
-  if (!file.size) throw new HttpError(400, "The CSV is empty.");
+    throw new HttpError(413, "The file is too large.");
+  if (!file.size) throw new HttpError(400, "The file is empty.");
   const sourceBytes = await file.arrayBuffer();
   let text: string;
   try {
@@ -106,9 +109,19 @@ export async function acceptSubmission(
       sourceBytes,
     );
   } catch {
-    throw new HttpError(400, "Save the file as UTF-8 CSV, then try again.");
+    throw new HttpError(400, "Save the file as UTF-8 text, then try again.");
   }
-  const contents = inspectCsv(text);
+  const contents = inspectPredictionFile(
+    text,
+    file.name,
+    config.fileMode === "predictions",
+  );
+  if (contents.errors.length)
+    throw new HttpError(
+      422,
+      "Correct the file before submitting.",
+      contents.errors,
+    );
   const result =
     config.fileMode === "predictions"
       ? validateCsv(text, round, config.unitColumn)
@@ -116,13 +129,13 @@ export async function acceptSubmission(
   if (result.errors.length)
     throw new HttpError(
       422,
-      "Correct the CSV before submitting.",
+      "Correct the file before submitting.",
       result.errors,
     );
   const submissionId = services.id();
   const sourceSha256 = await sha256(sourceBytes);
   const timestamp = receivedAt.toISOString();
-  const filename = `${config.id}__${round.id}__${teamId}__${timestamp.replaceAll(/[:.]/g, "-")}__${submissionId}.csv`;
+  const filename = `${config.id}__${round.id}__${teamId}__${timestamp.replaceAll(/[:.]/g, "-")}__${submissionId}.${predictionExtension(file.name)}`;
   const stored = await services.save(filename, text);
   if (stored.bytes !== sourceBytes.byteLength)
     throw new HttpError(503, "The saved file could not be verified.");
@@ -141,10 +154,10 @@ export async function acceptSubmission(
     filename,
     originalFilename:
       file.name.split(/[/\\]/).pop()?.slice(0, 200) ?? "predictions.csv",
-    metadataFilename: filename.replace(/\.csv$/, ".receipt.json"),
+    metadataFilename: filename.replace(/\.(csv|tsv|txt)$/, ".receipt.json"),
     mode: config.mode === "demo" ? "demo" : "live",
   };
-  // The receipt file is the commit record. A CSV without it is not scored automatically.
+  // The receipt file is the commit record. A prediction file without it is not scored automatically.
   const metadata = JSON.stringify(receipt, null, 2);
   const committed = await services.save(receipt.metadataFilename, metadata);
   if (committed.bytes !== new TextEncoder().encode(metadata).byteLength)

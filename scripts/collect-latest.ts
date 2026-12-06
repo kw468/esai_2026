@@ -2,6 +2,7 @@ import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import { basename, resolve } from "node:path";
 import config from "../config/competition.json";
 import { latestBefore } from "../src/shared/latest";
+import { predictionExtension } from "../src/shared/prediction-file";
 import type { Receipt } from "../src/shared/types";
 import { sha256 } from "../src/worker/hash";
 
@@ -35,7 +36,8 @@ const checked: { receipt: Receipt; contents: Buffer }[] = [];
 for (const receipt of selected) {
   if (
     !config.teams.includes(receipt.teamId) ||
-    basename(receipt.filename) !== receipt.filename
+    basename(receipt.filename) !== receipt.filename ||
+    !predictionExtension(receipt.filename)
   )
     throw new Error("Invalid receipt metadata.");
   const contents = await readFile(resolve(input, receipt.filename));
@@ -53,10 +55,17 @@ for (const receipt of selected) {
 }
 await mkdir(output, { recursive: false, mode: 0o700 });
 for (const { receipt, contents } of checked)
-  await writeFile(resolve(output, `ID_${receipt.teamId}.csv`), contents, {
-    flag: "wx",
-    mode: 0o600,
-  });
+  await writeFile(
+    resolve(
+      output,
+      `ID_${receipt.teamId}.${predictionExtension(receipt.filename)}`,
+    ),
+    contents,
+    {
+      flag: "wx",
+      mode: 0o600,
+    },
+  );
 const missing = config.teams.filter(
   (id) => !selected.some((r) => r.teamId === id),
 );

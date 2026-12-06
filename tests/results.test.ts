@@ -5,6 +5,7 @@ import { parseResults, rankedStandings } from "../src/results/validation";
 export function fixture(): ResultsFeed {
   return {
     version: 1,
+    mode: "competition",
     updatedAt: "2026-12-08T18:00:00Z",
     overallLabel: "Cumulative error",
     overallDescription: "Sum of released round errors. Lower is better.",

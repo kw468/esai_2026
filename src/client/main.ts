@@ -1,4 +1,7 @@
-import { inspectCsv } from "../shared/open-csv";
+import {
+  inspectPredictionFile,
+  predictionExtension,
+} from "../shared/prediction-file";
 import type { PublicConfig, PublicRound, Receipt } from "../shared/types";
 import { templateCsv, validateCsv } from "../shared/validation";
 import {
@@ -10,6 +13,7 @@ import {
   showPreview,
   showReceipt,
   showRound,
+  showTextPreview,
 } from "./ui";
 
 let config: PublicConfig | undefined;
@@ -59,15 +63,15 @@ async function checkFile(): Promise<void> {
     return;
   }
   if (!file) {
-    status.textContent = "Select your completed CSV to check it.";
+    status.textContent = "Select your prediction file to check it.";
     return;
   }
   if (file.size > config.maxFileBytes) {
     errors(["This file is too large. Upload predictions only."]);
     return;
   }
-  if (!file.name.toLowerCase().endsWith(".csv")) {
-    errors(["Save your predictions as a .csv file."]);
+  if (!predictionExtension(file.name)) {
+    errors(["Save your predictions as a .csv, .tsv or .txt file."]);
     return;
   }
   if (!file.size) {
@@ -80,9 +84,13 @@ async function checkFile(): Promise<void> {
       await file.arrayBuffer(),
     );
     if (version !== checking) return;
-    const contents = inspectCsv(text);
+    const contents = inspectPredictionFile(
+      text,
+      file.name,
+      config.fileMode === "predictions",
+    );
     const result =
-      config.fileMode === "open"
+      config.fileMode === "open" || contents.errors.length
         ? contents
         : validateCsv(text, round, config.unitColumn);
     errors(result.errors);
@@ -92,9 +100,12 @@ async function checkFile(): Promise<void> {
     }
     fileIsValid = true;
     status.classList.add("valid");
-    status.textContent = `${contents.rows.length} data row${contents.rows.length === 1 ? "" : "s"} read. Check the preview before sending.`;
-    if (config.fileMode === "open") showCsvPreview(contents);
-    else
+    const unit = contents.kind === "text" ? "text line" : "data row";
+    status.textContent = `${contents.rows.length} ${unit}${contents.rows.length === 1 ? "" : "s"} read. Check the preview before sending.`;
+    if (config.fileMode === "open") {
+      if (contents.kind === "text") showTextPreview(contents.text);
+      else showCsvPreview(contents);
+    } else
       showPreview(
         validateCsv(text, round, config.unitColumn).predictions,
         round,
@@ -104,7 +115,9 @@ async function checkFile(): Promise<void> {
       "Ready to send. Accuracy is scored after the round.";
   } catch {
     if (version !== checking) return;
-    errors(["Cannot read this file. Save a local UTF-8 CSV and try again."]);
+    errors([
+      "Cannot read this file. Save a local UTF-8 CSV, TSV or TXT file and try again.",
+    ]);
     status.textContent = "File not checked.";
   } finally {
     refreshSubmit();
@@ -147,7 +160,7 @@ async function loadConfig(): Promise<void> {
       ? "Submissions are not open yet."
       : "No round is currently open. Refresh when your instructor opens the next round.";
   element("file-help").textContent =
-    `Upload your predictions as a CSV (up to ${Math.round(config.maxFileBytes / 1024)} KB), following this round's instructions.`;
+    `Upload a CSV, TSV or TXT file (up to ${Math.round(config.maxFileBytes / 1024)} KB), following this round's instructions.`;
   await checkFile();
 }
 form.addEventListener("input", refreshSubmit);

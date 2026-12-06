@@ -1,5 +1,9 @@
 /** Small RFC-4180-style parser. Strict quotes; CRLF, BOM and quoted newlines supported. */
-export function parseCsv(source: string, maxRows = 5001): string[][] {
+export function parseCsv(
+  source: string,
+  maxRows = 5001,
+  delimiter: "," | "\t" | ";" = ",",
+): string[][] {
   const text = source.replace(/^\uFEFF/, "");
   const rows: string[][] = [];
   let row: string[] = [];
@@ -31,13 +35,13 @@ export function parseCsv(source: string, maxRows = 5001): string[][] {
       } else field += char;
       continue;
     }
-    if (closed && char !== "," && char !== "\r" && char !== "\n") {
+    if (closed && char !== delimiter && char !== "\r" && char !== "\n") {
       throw new Error("Unexpected text after a closing CSV quote.");
     }
     if (char === '"') {
       if (field) throw new Error("A quote appears inside an unquoted field.");
       quoted = true;
-    } else if (char === ",") finishField();
+    } else if (char === delimiter) finishField();
     else if (char === "\n" || char === "\r") {
       if (char === "\r" && text[i + 1] === "\n") i++;
       finishRow();

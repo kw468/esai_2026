@@ -77,7 +77,7 @@ try {
     await page
       .getByRole("button", { name: "Prepare another submission" })
       .click();
-    await page.getByText("Select your completed CSV to check it.").waitFor();
+    await page.getByText("Select your prediction file to check it.").waitFor();
   }
   assert.notEqual(receipts[0]?.submissionId, receipts[1]?.submissionId);
   await page.locator("#round").fill("2");

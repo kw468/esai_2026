@@ -48,7 +48,7 @@ export function dropboxStore(
     const destination = env.DROPBOX_DESTINATION ?? "/submissions";
     if (
       !/^\/[A-Za-z0-9_-]+(?:\/[A-Za-z0-9_-]+)*$/.test(destination) ||
-      !/^[A-Za-z0-9_.-]+\.(?:csv|receipt\.json)$/.test(name)
+      !/^[A-Za-z0-9_.-]+\.(?:csv|tsv|txt|receipt\.json)$/.test(name)
     ) {
       throw new HttpError(
         503,
