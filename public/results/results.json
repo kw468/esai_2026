@@ -1,9 +1,606 @@
 {
   "version": 1,
   "mode": "competition",
-  "updatedAt": "2026-12-06T20:21:29.542Z",
-  "overallLabel": "Cumulative error",
-  "overallDescription": "Round scores and cumulative standings will be published after grading. Lower error ranks first.",
-  "standings": [],
-  "rounds": []
+  "updatedAt": "2026-12-08T15:52:36.523761Z",
+  "overallLabel": "RMSE (minutes)",
+  "overallDescription": "After one round, overall error equals Round 1 RMSE. Lower is better.",
+  "standings": [
+    {
+      "participantId": "1",
+      "value": 39.08431675773156,
+      "roundsScored": 1,
+      "status": "ranked"
+    },
+    {
+      "participantId": "2",
+      "value": 38.795376224590726,
+      "roundsScored": 1,
+      "status": "ranked"
+    },
+    {
+      "participantId": "3",
+      "value": 39.101157076344386,
+      "roundsScored": 1,
+      "status": "ranked"
+    },
+    {
+      "participantId": "4",
+      "value": 39.740971296083984,
+      "roundsScored": 1,
+      "status": "ranked"
+    },
+    {
+      "participantId": "5",
+      "value": 41.40231040261037,
+      "roundsScored": 1,
+      "status": "ranked"
+    },
+    {
+      "participantId": "6",
+      "value": 38.39915759467659,
+      "roundsScored": 1,
+      "status": "ranked"
+    },
+    {
+      "participantId": "7",
+      "value": 39.65194456087723,
+      "roundsScored": 1,
+      "status": "ranked"
+    },
+    {
+      "participantId": "8",
+      "value": 39.47592945409228,
+      "roundsScored": 1,
+      "status": "ranked"
+    },
+    {
+      "participantId": "9",
+      "value": 38.906251981827346,
+      "roundsScored": 1,
+      "status": "ranked"
+    },
+    {
+      "participantId": "10",
+      "value": 38.43528544102972,
+      "roundsScored": 1,
+      "status": "ranked"
+    },
+    {
+      "participantId": "11",
+      "value": 41.40231040261037,
+      "roundsScored": 1,
+      "status": "ranked"
+    },
+    {
+      "participantId": "12",
+      "value": 38.68686846153038,
+      "roundsScored": 1,
+      "status": "ranked"
+    },
+    {
+      "participantId": "13",
+      "value": 41.40231040261037,
+      "roundsScored": 1,
+      "status": "ranked"
+    },
+    {
+      "participantId": "14",
+      "value": 41.40231040261037,
+      "roundsScored": 1,
+      "status": "ranked"
+    },
+    {
+      "participantId": "15",
+      "value": 41.40231040261037,
+      "roundsScored": 1,
+      "status": "ranked"
+    },
+    {
+      "participantId": "16",
+      "value": 38.57471750923926,
+      "roundsScored": 1,
+      "status": "ranked"
+    },
+    {
+      "participantId": "17",
+      "value": 41.265105160702966,
+      "roundsScored": 1,
+      "status": "ranked"
+    },
+    {
+      "participantId": "18",
+      "value": 38.39644720539748,
+      "roundsScored": 1,
+      "status": "ranked"
+    },
+    {
+      "participantId": "19",
+      "value": 41.40231040261037,
+      "roundsScored": 1,
+      "status": "ranked"
+    },
+    {
+      "participantId": "20",
+      "value": 39.128859942716886,
+      "roundsScored": 1,
+      "status": "ranked"
+    },
+    {
+      "participantId": "21",
+      "value": 38.848264232747304,
+      "roundsScored": 1,
+      "status": "ranked"
+    },
+    {
+      "participantId": "22",
+      "value": 38.60525220481666,
+      "roundsScored": 1,
+      "status": "ranked"
+    },
+    {
+      "participantId": "23",
+      "value": 41.19324209369547,
+      "roundsScored": 1,
+      "status": "ranked"
+    },
+    {
+      "participantId": "24",
+      "value": 38.82171020474685,
+      "roundsScored": 1,
+      "status": "ranked"
+    },
+    {
+      "participantId": "25",
+      "value": 41.40231040261037,
+      "roundsScored": 1,
+      "status": "ranked"
+    },
+    {
+      "participantId": "26",
+      "value": 38.64451177348353,
+      "roundsScored": 1,
+      "status": "ranked"
+    },
+    {
+      "participantId": "27",
+      "value": 41.40231040261037,
+      "roundsScored": 1,
+      "status": "ranked"
+    },
+    {
+      "participantId": "28",
+      "value": 41.40231040261037,
+      "roundsScored": 1,
+      "status": "ranked"
+    },
+    {
+      "participantId": "29",
+      "value": 40.10764853616383,
+      "roundsScored": 1,
+      "status": "ranked"
+    },
+    {
+      "participantId": "30",
+      "value": 41.40231040261037,
+      "roundsScored": 1,
+      "status": "ranked"
+    },
+    {
+      "participantId": "31",
+      "value": 38.55197371867299,
+      "roundsScored": 1,
+      "status": "ranked"
+    }
+  ],
+  "rounds": [
+    {
+      "id": "R01",
+      "label": "Round 1",
+      "forecastDate": "2026-09-24",
+      "releasedAt": "2026-12-08T15:52:36.523761Z",
+      "task": "Predict average arrival delay, in minutes, for every destination airport.",
+      "metricLabel": "Arrival-delay RMSE",
+      "metricDescription": "Equal-weight RMSE across all 346 destination airports on BTS FlightDate September 24, 2026. Truth is mean nonnegative arrival-delay minutes, excluding cancelled/diverted flights and missing arrival delays. No timely submission receives zero predictions at every airport. Missing airports in a partial submission receive zero predictions.",
+      "unit": "minutes",
+      "scores": [
+        {
+          "participantId": "1",
+          "value": 39.08431675773156,
+          "status": "scored"
+        },
+        {
+          "participantId": "2",
+          "value": 38.795376224590726,
+          "status": "scored"
+        },
+        {
+          "participantId": "3",
+          "value": 39.101157076344386,
+          "status": "scored"
+        },
+        {
+          "participantId": "4",
+          "value": 39.740971296083984,
+          "status": "scored"
+        },
+        {
+          "participantId": "5",
+          "value": 41.40231040261037,
+          "status": "scored"
+        },
+        {
+          "participantId": "6",
+          "value": 38.39915759467659,
+          "status": "scored"
+        },
+        {
+          "participantId": "7",
+          "value": 39.65194456087723,
+          "status": "scored"
+        },
+        {
+          "participantId": "8",
+          "value": 39.47592945409228,
+          "status": "scored"
+        },
+        {
+          "participantId": "9",
+          "value": 38.906251981827346,
+          "status": "scored"
+        },
+        {
+          "participantId": "10",
+          "value": 38.43528544102972,
+          "status": "scored"
+        },
+        {
+          "participantId": "11",
+          "value": 41.40231040261037,
+          "status": "scored"
+        },
+        {
+          "participantId": "12",
+          "value": 38.68686846153038,
+          "status": "scored"
+        },
+        {
+          "participantId": "13",
+          "value": 41.40231040261037,
+          "status": "scored"
+        },
+        {
+          "participantId": "14",
+          "value": 41.40231040261037,
+          "status": "scored"
+        },
+        {
+          "participantId": "15",
+          "value": 41.40231040261037,
+          "status": "scored"
+        },
+        {
+          "participantId": "16",
+          "value": 38.57471750923926,
+          "status": "scored"
+        },
+        {
+          "participantId": "17",
+          "value": 41.265105160702966,
+          "status": "scored"
+        },
+        {
+          "participantId": "18",
+          "value": 38.39644720539748,
+          "status": "scored"
+        },
+        {
+          "participantId": "19",
+          "value": 41.40231040261037,
+          "status": "scored"
+        },
+        {
+          "participantId": "20",
+          "value": 39.128859942716886,
+          "status": "scored"
+        },
+        {
+          "participantId": "21",
+          "value": 38.848264232747304,
+          "status": "scored"
+        },
+        {
+          "participantId": "22",
+          "value": 38.60525220481666,
+          "status": "scored"
+        },
+        {
+          "participantId": "23",
+          "value": 41.19324209369547,
+          "status": "scored"
+        },
+        {
+          "participantId": "24",
+          "value": 38.82171020474685,
+          "status": "scored"
+        },
+        {
+          "participantId": "25",
+          "value": 41.40231040261037,
+          "status": "scored"
+        },
+        {
+          "participantId": "26",
+          "value": 38.64451177348353,
+          "status": "scored"
+        },
+        {
+          "participantId": "27",
+          "value": 41.40231040261037,
+          "status": "scored"
+        },
+        {
+          "participantId": "28",
+          "value": 41.40231040261037,
+          "status": "scored"
+        },
+        {
+          "participantId": "29",
+          "value": 40.10764853616383,
+          "status": "scored"
+        },
+        {
+          "participantId": "30",
+          "value": 41.40231040261037,
+          "status": "scored"
+        },
+        {
+          "participantId": "31",
+          "value": 38.55197371867299,
+          "status": "scored"
+        }
+      ],
+      "airports": [
+        {
+          "code": "ATL",
+          "cancellations": 0,
+          "departureDelay": 9.633225458468177,
+          "arrivalDelay": 6.989200863930885,
+          "departureObservations": 927,
+          "arrivalObservations": 926
+        },
+        {
+          "code": "DFW",
+          "cancellations": 0,
+          "departureDelay": 11.794979079497908,
+          "arrivalDelay": 11.517313746065058,
+          "departureObservations": 956,
+          "arrivalObservations": 953
+        },
+        {
+          "code": "DEN",
+          "cancellations": 1,
+          "departureDelay": 17.78697001034126,
+          "arrivalDelay": 17.372793354101766,
+          "departureObservations": 967,
+          "arrivalObservations": 963
+        },
+        {
+          "code": "ORD",
+          "cancellations": 0,
+          "departureDelay": 13.551942186088528,
+          "arrivalDelay": 12.581056466302368,
+          "departureObservations": 1107,
+          "arrivalObservations": 1098
+        },
+        {
+          "code": "LAX",
+          "cancellations": 2,
+          "departureDelay": 13.610229276895943,
+          "arrivalDelay": 13.601054481546573,
+          "departureObservations": 567,
+          "arrivalObservations": 569
+        },
+        {
+          "code": "JFK",
+          "cancellations": 0,
+          "departureDelay": 10.124555160142348,
+          "arrivalDelay": 15.912408759124087,
+          "departureObservations": 281,
+          "arrivalObservations": 274
+        },
+        {
+          "code": "LAS",
+          "cancellations": 0,
+          "departureDelay": 15.316602316602317,
+          "arrivalDelay": 11.756756756756756,
+          "departureObservations": 518,
+          "arrivalObservations": 518
+        },
+        {
+          "code": "MCO",
+          "cancellations": 0,
+          "departureDelay": 10.886304909560723,
+          "arrivalDelay": 12.11340206185567,
+          "departureObservations": 387,
+          "arrivalObservations": 388
+        },
+        {
+          "code": "CLT",
+          "cancellations": 0,
+          "departureDelay": 11.696969696969697,
+          "arrivalDelay": 10.884848484848485,
+          "departureObservations": 495,
+          "arrivalObservations": 495
+        },
+        {
+          "code": "SEA",
+          "cancellations": 2,
+          "departureDelay": 12.68910891089109,
+          "arrivalDelay": 13.330019880715707,
+          "departureObservations": 505,
+          "arrivalObservations": 503
+        },
+        {
+          "code": "MIA",
+          "cancellations": 0,
+          "departureDelay": 13.92619926199262,
+          "arrivalDelay": 11.757352941176471,
+          "departureObservations": 271,
+          "arrivalObservations": 272
+        },
+        {
+          "code": "PHX",
+          "cancellations": 0,
+          "departureDelay": 18.66117216117216,
+          "arrivalDelay": 18.94756554307116,
+          "departureObservations": 546,
+          "arrivalObservations": 534
+        },
+        {
+          "code": "EWR",
+          "cancellations": 0,
+          "departureDelay": 8.687134502923977,
+          "arrivalDelay": 17.551622418879056,
+          "departureObservations": 342,
+          "arrivalObservations": 339
+        },
+        {
+          "code": "SFO",
+          "cancellations": 0,
+          "departureDelay": 14.654885654885655,
+          "arrivalDelay": 12.769392033542976,
+          "departureObservations": 481,
+          "arrivalObservations": 477
+        },
+        {
+          "code": "IAH",
+          "cancellations": 0,
+          "departureDelay": 19.962099125364432,
+          "arrivalDelay": 14.58187134502924,
+          "departureObservations": 343,
+          "arrivalObservations": 342
+        },
+        {
+          "code": "BOS",
+          "cancellations": 0,
+          "departureDelay": 29.5303738317757,
+          "arrivalDelay": 41.063380281690144,
+          "departureObservations": 428,
+          "arrivalObservations": 426
+        },
+        {
+          "code": "MSP",
+          "cancellations": 1,
+          "departureDelay": 14.055718475073315,
+          "arrivalDelay": 9.174927113702624,
+          "departureObservations": 341,
+          "arrivalObservations": 343
+        },
+        {
+          "code": "DTW",
+          "cancellations": 0,
+          "departureDelay": 6.586309523809524,
+          "arrivalDelay": 7.317507418397626,
+          "departureObservations": 336,
+          "arrivalObservations": 337
+        },
+        {
+          "code": "FLL",
+          "cancellations": 0,
+          "departureDelay": 13.963470319634704,
+          "arrivalDelay": 9.612903225806452,
+          "departureObservations": 219,
+          "arrivalObservations": 217
+        },
+        {
+          "code": "PHL",
+          "cancellations": 0,
+          "departureDelay": 15.458333333333334,
+          "arrivalDelay": 14.012121212121212,
+          "departureObservations": 336,
+          "arrivalObservations": 330
+        },
+        {
+          "code": "LGA",
+          "cancellations": 0,
+          "departureDelay": 17.055118110236222,
+          "arrivalDelay": 14.389473684210527,
+          "departureObservations": 381,
+          "arrivalObservations": 380
+        },
+        {
+          "code": "BWI",
+          "cancellations": 0,
+          "departureDelay": 18.15671641791045,
+          "arrivalDelay": 13.067415730337078,
+          "departureObservations": 268,
+          "arrivalObservations": 267
+        },
+        {
+          "code": "SLC",
+          "cancellations": 0,
+          "departureDelay": 12.889880952380953,
+          "arrivalDelay": 7.556547619047619,
+          "departureObservations": 336,
+          "arrivalObservations": 336
+        },
+        {
+          "code": "DCA",
+          "cancellations": 0,
+          "departureDelay": 15.87378640776699,
+          "arrivalDelay": 14.43170731707317,
+          "departureObservations": 412,
+          "arrivalObservations": 410
+        },
+        {
+          "code": "SAN",
+          "cancellations": 0,
+          "departureDelay": 20.23780487804878,
+          "arrivalDelay": 20.26829268292683,
+          "departureObservations": 328,
+          "arrivalObservations": 328
+        },
+        {
+          "code": "TPA",
+          "cancellations": 0,
+          "departureDelay": 10.791666666666666,
+          "arrivalDelay": 10.329842931937172,
+          "departureObservations": 192,
+          "arrivalObservations": 191
+        },
+        {
+          "code": "IAD",
+          "cancellations": 0,
+          "departureDelay": 5.862275449101796,
+          "arrivalDelay": 12.878787878787879,
+          "departureObservations": 167,
+          "arrivalObservations": 165
+        },
+        {
+          "code": "BDL",
+          "cancellations": 0,
+          "departureDelay": 24.79310344827586,
+          "arrivalDelay": 13.745762711864407,
+          "departureObservations": 58,
+          "arrivalObservations": 59
+        },
+        {
+          "code": "HNL",
+          "cancellations": 10,
+          "departureDelay": 12.431506849315069,
+          "arrivalDelay": 20.483221476510067,
+          "departureObservations": 146,
+          "arrivalObservations": 149
+        },
+        {
+          "code": "ANC",
+          "cancellations": 0,
+          "departureDelay": 11.555555555555555,
+          "arrivalDelay": 4.2592592592592595,
+          "departureObservations": 54,
+          "arrivalObservations": 54
+        }
+      ]
+    }
+  ]
 }

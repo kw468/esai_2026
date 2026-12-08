@@ -16,9 +16,12 @@ equal values equal ranks; it does not combine unlike metrics on its own.
 ## Display
 
 - Overall standings: ID, supplied cumulative error, rounds scored, selected round's error.
-- Best first, with shared ranks for ties. Missing/incomplete entries are unranked,
-  not assigned zero. An explicit scoring penalty can be supplied as a scored value
-  if that policy is agreed before scoring.
+- Best first, with shared ranks for ties. The 8 December competition policy expects
+  all 31 IDs each round: no eligible submission before the saved cutoff means zero
+  predictions for every required unit/outcome. Calculate the normal RMSE privately
+  and supply it as a numeric `scored` value; do not publish an automatic zero score
+  or leave a non-submitter unranked. Unresolved incomplete files remain separate.
+  Generic `missing`/`pending` entries remain unranked until a score is supplied.
 - Only released rounds appear. On first load select the latest released round.
   Refresh follows a new latest round unless the viewer has selected an older one.
 - Map: 30 fixed illustrative airports, with cancellations, departure and arrival
@@ -112,7 +115,11 @@ map service, API key or browser tracking. Licenses ship with the map.
    says “process round N”; then collect using that private cutoff file. Uploads
    remain available, but arrivals at or after the cutoff are excluded.
 2. Agree the target, comparison units and exact error definition; calculate the
-   scores and the cumulative quantities privately. Resolve missing submissions.
+   scores and the cumulative quantities privately. Check all IDs 1–31. Resolve
+   pending storage/downloads first; then assign zero predictions to IDs without
+   an eligible pre-cutoff submission and calculate their scores on the full
+   required comparison set. Keep private provenance for this fallback. Do not
+   fabricate an uploaded file or receipt. Resolve incomplete on-time files separately.
 3. Prepare airport summaries privately. Assemble one complete feed containing
    only the rounds being released, participant IDs and approved public descriptions.
 4. Stage the feed with validation and a private backup:
