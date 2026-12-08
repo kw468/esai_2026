@@ -1,7 +1,7 @@
 # ESAI uploader
 
 Student form: ID number 1–31, name, personal four-digit code, round number and prediction file.
-The instructor decides what to predict and closes each round during class.
+The instructor decides what to predict and announces each round's scoring cutoff.
 The latest accepted submission for an ID and round is used for scoring.
 
 ## Architecture
@@ -72,35 +72,37 @@ All attempts remain. No overwrite or automatic deletion. If a connection fails
 after Dropbox saves a file, check the folder before resubmitting. Receipts are
 records, not signed proofs. The server never returns private tokens.
 
-## In-class round control
+## In-class scoring cutoff
 
-There are no preset deadlines. When the instructor says to open or close a round:
+All seven rounds accept uploads; there are no per-round opening/closing steps.
+When Kevin says “process round N”, record the cutoff immediately, before reading
+submissions or doing analysis:
 
 ```sh
-bun scripts/round.ts open 1
-bun run worker:deploy
-bun scripts/round.ts close 1
-bun run worker:deploy
+bun scripts/capture-cutoff.ts 1
 ```
 
-The first command saves a UTC timestamp and configuration locally; the deployment
-applies it. Do not announce a round is open/closed until deployment succeeds.
-A close timestamp is also the fixed scoring cutoff, so an upload reaching an old
-Worker during deployment cannot alter the chosen set. Do not reopen a round
-casually: that changes eligibility and needs an explicit instructor decision.
+This writes a private record outside Git under `../Submission_Admin/Scoring_Cutoffs/`.
+Rerunning retains the first timestamp. Do not delete or replace it when rerunning
+scoring. The command does not deploy or change the uploader. Later uploads remain
+saved but are excluded by their server receipt timestamps, not filenames or local
+Dropbox sync times. Changes to an established cutoff need Kevin's explicit direction.
 
 With the private Dropbox folder downloaded locally:
 
 ```sh
-bun scripts/collect-latest.ts /PRIVATE/SUBMISSIONS 1 /NEW/ROUND1_SNAPSHOT
+bun scripts/collect-latest.ts /PRIVATE/SUBMISSIONS 1 /NEW/ROUND1_SNAPSHOT ../Submission_Admin/Scoring_Cutoffs/esai-airports-2026__R01.json
 ```
 
 The collector verifies file hashes and selects the newest committed live receipt
-per ID received before `closesAt`. It writes the selected files and a selection
+per ID received strictly before the saved cutoff. It writes the selected files and a selection
 manifest, reporting missing IDs. It does not grade or silently replace a missing
-latest file with an older attempt. Run it only after closing, allowing pending
+latest file with an older attempt. Run it after capturing the cutoff, allowing pending
 writes and Dropbox sync to finish; confirm missing IDs before scoring. Original
-files are never changed. The output directory must be new.
+files are never changed. The output directory must be new. The optional legacy
+`round.ts open|close` controls remain for emergency or other-course use; they are
+not part of this game's workflow. Omitted cutoff-file arguments support historical
+rehearsals only when a fixed `closesAt` already exists.
 
 ## Important files
 

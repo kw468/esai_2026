@@ -101,17 +101,19 @@ and its demo codes are not part of the deployed Worker.
 The instructor chooses the prediction task verbally/in slides. There is no fixed
 airport or target-column contract and no preset submission duration.
 
-1. Open the specified round with `scripts/round.ts`, deploy and verify status.
-2. Students enter ID, name, personal code, round and CSV.
-3. On the instructor's instruction, close the round, deploy and verify status.
-4. Use the recorded `closesAt` as the scoring cutoff. Wait for pending saves/sync;
-   collect with `scripts/collect-latest.ts` into a new private snapshot folder.
+1. All seven rounds accept uploads with no scheduled opening or closure.
+2. Students enter ID, name, personal code, round and CSV/TSV/TXT.
+3. On “process round N”, immediately run `bun scripts/capture-cutoff.ts N`.
+   The private cutoff record is created once; retries preserve it.
+4. Wait for pending saves/sync, then pass that cutoff JSON as the fourth argument
+   to `scripts/collect-latest.ts`, collecting into a new private snapshot folder.
 5. Check missing IDs and any incomplete upload pairs, then grade the requested
    quantity and update the scoreboard separately.
 
 “Latest” means latest server receipt timestamp before the cutoff, within ID and
 round. Ties use UUID ordering deterministically. Later submissions are preserved
-but excluded. A different name with the same valid ID/code does not create a new
+but excluded even though the uploader stays available. No per-round Worker
+deployment is needed. A different name with the same valid ID/code does not create a new
 contestant. Scoring rules and truth are never guessed by the uploader.
 
 ## Live acceptance test before students use it

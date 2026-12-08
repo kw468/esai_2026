@@ -49,7 +49,7 @@ export function showRound(round: PublicRound, config: Competition): void {
   const badge = node(
     "span",
     {
-      open: "Open for submissions",
+      open: "Uploader available",
       closed: "Closed",
       upcoming: "Not open yet",
       draft: "Not yet configured",
@@ -68,12 +68,15 @@ export function showRound(round: PublicRound, config: Competition): void {
   if (config.fileMode === "open") {
     box.append(dl);
     box.append(
-      node("p", "The instructor opens and closes each round during class."),
+      node(
+        "p",
+        "Submit for the round assigned by your instructor. The uploader stays available; the instructor announces when scoring begins.",
+      ),
     );
     box.append(
       node(
         "p",
-        "Your latest accepted file for this round is the one scored. Keep all predictions for the round in that file.",
+        "Only your latest accepted file received before that round’s scoring cutoff counts. Later uploads do not replace it. Keep all predictions for the round in one file.",
       ),
     );
     element("template").hidden = true;

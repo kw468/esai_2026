@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { mkdir, readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { chromium } from "playwright";
+import competition from "../config/competition.json";
 import { parseResults, rankedStandings } from "../src/results/validation";
 
 const expected = parseResults(
@@ -104,15 +105,32 @@ try {
       )
     ).json(),
   );
-  assert.equal(config.id, "esai-airports-2026");
-  assert.equal(config.mode, "draft");
-  assert.equal(
-    config.rounds.some((r: { enabled: boolean }) => r.enabled),
-    false,
+  assert.equal(config.id, competition.id);
+  assert.equal(config.mode, competition.mode);
+  assert.deepEqual(
+    config.rounds.map(
+      (r: {
+        id: string;
+        enabled: boolean;
+        opensAt: string | null;
+        closesAt: string | null;
+      }) => ({
+        id: r.id,
+        enabled: r.enabled,
+        opensAt: r.opensAt,
+        closesAt: r.closesAt,
+      }),
+    ),
+    competition.rounds.map((r) => ({
+      id: r.id,
+      enabled: r.enabled,
+      opensAt: r.opensAt,
+      closesAt: r.closesAt,
+    })),
   );
   assert.deepEqual(errors, []);
   console.log(
-    `Live Chrome checks passed: ${expected.mode}, ${ranks.length} ranked rows checked, map and mobile layout, actual competition closed.`,
+    `Live Chrome checks passed: ${expected.mode}, ${ranks.length} ranked rows checked, map and mobile layout, uploader matches configured ${competition.mode} state.`,
   );
 } finally {
   await browser.close();

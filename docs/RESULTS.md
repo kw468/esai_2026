@@ -108,7 +108,9 @@ map service, API key or browser tracking. Licenses ship with the map.
 
 ## Release a round
 
-1. Close and collect submissions using the existing uploader procedure.
+1. Immediately record the fixed cutoff with `scripts/capture-cutoff.ts` when Kevin
+   says “process round N”; then collect using that private cutoff file. Uploads
+   remain available, but arrivals at or after the cutoff are excluded.
 2. Agree the target, comparison units and exact error definition; calculate the
    scores and the cumulative quantities privately. Resolve missing submissions.
 3. Prepare airport summaries privately. Assemble one complete feed containing

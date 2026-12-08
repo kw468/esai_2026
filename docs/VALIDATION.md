@@ -1,5 +1,21 @@
 # Validation record
 
+## Current workflow — 7 December 2026
+
+The instructor requested no per-round opening/closing. All seven real rounds now
+accept uploads. On “process round N”, `capture-cutoff.ts` creates a private fixed
+UTC cutoff; retries preserve it. `collect-latest.ts` accepts that record separately
+from the uploader configuration and excludes server arrivals at or after it.
+
+Checks passed: 56 tests / 194 assertions, strict TypeScript, targeted Biome,
+production build, Worker dry-run and Chrome localhost checks. New tests exercise
+immutable cutoff retries, cross-round/game validation, and real collector execution
+with earlier, latest-before, exactly-at-cutoff and late submissions. A participant
+with only late submissions remains missing. Original receipt/file hashes are checked.
+The Worker deployment succeeded and its live API reports all seven rounds enabled,
+no schedule and live mode. Credentials, saved submissions and the empty scoreboard
+were unchanged. Older closed-state checks below describe the earlier workflow.
+
 6 December 2026. Revised for individual IDs/codes, manual round control and
 open-format CSV submissions.
 
@@ -31,7 +47,7 @@ or student files are test fixtures.
 ## Acceptance still required before class
 
 Distribute the individual codes, make the submissions folder available offline,
-and verify the announced round is open before student use. The dashboard displays
+and verify the uploader is available before student use. The dashboard displays
 separately calculated scores: targets remain the instructor's round-by-round
 choice. Four-digit codes are not institutional login.
 

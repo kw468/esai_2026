@@ -1,21 +1,32 @@
 import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import { basename, resolve } from "node:path";
 import config from "../config/competition.json";
+import { parseScoringCutoff } from "../src/admin/scoring-cutoff";
 import { latestBefore } from "../src/shared/latest";
 import { predictionExtension } from "../src/shared/prediction-file";
 import type { Receipt } from "../src/shared/types";
 import { sha256 } from "../src/worker/hash";
 
-const [input, number, output] = process.argv.slice(2);
+const [input, number, output, cutoffFile] = process.argv.slice(2);
 if (!input || !output || !/^[1-7]$/.test(number ?? ""))
   throw new Error(
-    "Usage: bun scripts/collect-latest.ts PRIVATE_DROPBOX_FOLDER ROUND_NUMBER NEW_OUTPUT_FOLDER",
+    "Usage: bun scripts/collect-latest.ts PRIVATE_DROPBOX_FOLDER ROUND_NUMBER NEW_OUTPUT_FOLDER [PRIVATE_CUTOFF_FILE]",
   );
 const round = config.rounds.find(
   (r) => r.id === `R${number?.padStart(2, "0")}`,
 );
-if (!round?.closesAt)
-  throw new Error("Close the round first so collection uses a fixed cutoff.");
+if (!round) throw new Error("Unknown round.");
+const cutoff = cutoffFile
+  ? parseScoringCutoff(
+      JSON.parse(await readFile(cutoffFile, "utf8")),
+      config.id,
+      round.id,
+    ).cutoff
+  : round.closesAt;
+if (!cutoff)
+  throw new Error(
+    "Capture the scoring cutoff first and pass its file. No round closure is required.",
+  );
 const receipts: Receipt[] = [];
 for (const filename of await readdir(input)) {
   if (
@@ -30,7 +41,7 @@ for (const filename of await readdir(input)) {
     );
   receipts.push(JSON.parse(text) as Receipt);
 }
-const selected = latestBefore(receipts, config.id, round.id, round.closesAt);
+const selected = latestBefore(receipts, config.id, round.id, cutoff);
 // Do not silently fall back to an older submission when a selected file is missing.
 const checked: { receipt: Receipt; contents: Buffer }[] = [];
 for (const receipt of selected) {
@@ -72,7 +83,13 @@ const missing = config.teams.filter(
 await writeFile(
   resolve(output, "selection.json"),
   JSON.stringify(
-    { round: round.id, cutoff: round.closesAt, missing, selected },
+    {
+      round: round.id,
+      cutoff,
+      cutoffFile: cutoffFile ? resolve(cutoffFile) : null,
+      missing,
+      selected,
+    },
     null,
     2,
   ),
