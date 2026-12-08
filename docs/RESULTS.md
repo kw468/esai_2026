@@ -13,6 +13,14 @@ No historical-benchmark normalization or rank-points system is built in. Cumulat
 values are also supplied by the scorer. The browser sorts them ascending and gives
 equal values equal ranks; it does not combine unlike metrics on its own.
 
+**Competition rule approved on 8 December while processing Round 2:** the private
+scorer adds the raw round RMSEs for overall standings. One minute in Round 1 and
+one percentage point in Round 2 count equally. Label the total as the sum of round
+RMSEs, not as a pooled RMSE or a quantity with a single physical unit. Retain each
+round's own units and score definition. Missing required airport predictions use
+zero, retaining any valid submitted values; extra rows outside the announced
+comparison set do not enter the RMSE.
+
 ## Display
 
 - Overall standings: ID, supplied cumulative error, rounds scored, selected round's error.
